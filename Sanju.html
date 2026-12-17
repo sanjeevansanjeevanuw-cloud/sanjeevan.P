@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Animated Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #080b1b;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Background animation */
+body::before {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: #713cff;
+    filter: blur(180px);
+    top: -100px;
+    left: -100px;
+    opacity: .5;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #00d9ff;
+    filter: blur(180px);
+    bottom: -100px;
+    right: -100px;
+    opacity: .3;
+    z-index: -1;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    animation: slideDown 1s ease;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #00eaff;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav ul a {
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
+
+nav ul a:hover {
+    color: #00eaff;
+}
+
+/* Hero section */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.tag {
+    border: 1px solid #00eaff;
+    padding: 9px 22px;
+    border-radius: 30px;
+    color: #00eaff;
+    margin-bottom: 25px;
+    animation: fadeIn 1.5s ease;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 75px);
+    line-height: 1.2;
+    animation: slideUp 1s ease;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #00eaff, #a56bff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 600px;
+    color: #b8bfd4;
+    margin: 25px 0;
+    line-height: 1.8;
+    animation: fadeIn 2s ease;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 14px 30px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    text-decoration: none;
+    transition: .4s;
+}
+
+.primary {
+    background: linear-gradient(90deg, #00d9ff, #7652ff);
+    color: white;
+    box-shadow: 0 0 25px #00d9ff55;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid #00eaff;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 0 30px #00d9ff88;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 50px 8%;
+}
+
+.card {
+    background: #ffffff0b;
+    border: 1px solid #ffffff20;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    transition: .4s;
+    animation: slideUp 1.5s ease;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: #00eaff;
+    box-shadow: 0 10px 40px #00d9ff22;
+}
+
+.card h2 {
+    color: #00eaff;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #b8bfd4;
+    line-height: 1.7;
+}
+
+/* Floating animation */
+.float {
+    animation: floating 4s ease-in-out infinite;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #8992a9;
+    border-top: 1px solid #ffffff15;
+}
+
+/* Keyframes */
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Mobile responsive */
+@media(max-width: 650px) {
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">NEXORA.</div>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="tag">✦ Welcome to the Future</div>
+
+    <h1>
+        Create Something<br>
+        <span>Amazing.</span>
+    </h1>
+
+    <p>
+        Discover a new digital experience with beautiful design,
+        creative animations, and powerful web technology.
+        Turn your imagination into reality.
+    </p>
+
+    <div class="buttons">
+        <a href="#services" class="btn primary">Explore More →</a>
+        <a href="#about" class="btn secondary">Learn More</a>
+    </div>
+</section>
+
+<section class="cards" id="services">
+
+    <div class="card float">
+        <h2>✦ Creative</h2>
+        <p>Beautiful layouts and stunning visual experiences
+        for modern websites.</p>
+    </div>
+
+    <div class="card float" style="animation-delay:.2s">
+        <h2>⚡ Fast</h2>
+        <p>Optimized performance and smooth interactions
+        across all devices.</p>
+    </div>
+
+    <div class="card float" style="animation-delay:.4s">
+        <h2>🚀 Responsive</h2>
+        <p>Perfectly designed for mobile, tablet,
+        laptop, and desktop screens.</p>
+    </div>
+
+</section>
+
+<footer id="contact">
+    © 2026 NEXORA. All Rights Reserved.
+</footer>
+
+</body>
+</html>
